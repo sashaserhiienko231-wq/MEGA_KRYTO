@@ -1,6 +1,6 @@
 # Windows AdBlocker Installation Guide
 
-This comprehensive guide covers all installation methods for Windows AdBlocker, including system requirements, troubleshooting, and advanced configuration options.
+This comprehensive guide covers all installation methods for Windows AdBlocker, including system requirements, troubleshooting, and advanced configuration options..
 
 ## System Requirements
 
