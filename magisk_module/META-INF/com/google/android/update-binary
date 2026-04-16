@@ -1,0 +1,52 @@
+#!/sbin/sh
+
+##########################################################################################
+#
+# Magisk Module Template Install Script
+# by topjohnwu
+#
+##########################################################################################
+
+##########################################################################################
+# Preparation
+##########################################################################################
+
+umask 022
+
+# Flashable zip parser
+# Some custom ROMs have a broken `getopt`, so we will not use `getopt`.
+OUTFD=$2
+ZIPFILE=$3
+
+mount /data 2>/dev/null
+
+# Extract common files
+unzip -o "$ZIPFILE" module.prop install.sh uninstall.sh 'common/*' -d /tmp >/dev/null 2>&1
+
+[ ! -f /tmp/install.sh ] && abort "!Unable to extract zip file!"
+# The place to store temporary files
+TMPDIR=/dev/tmp
+# The place where modulized scripts will be located
+TMPMODDIR=$TMPDIR/mod_path
+# The install script's location
+INSTALLER=/tmp/install.sh
+
+# Load utility functions
+. $INSTALLER
+
+##########################################################################################
+# Setup Flashable Zip
+##########################################################################################
+
+# Remove comments and empty lines
+grep -v '^#' $INSTALLER 2>/dev/null | grep -v '^$' > $TMPDIR/install
+chmod +x $TMPDIR/install
+
+# Run the installer
+$TMPDIR/install "$@"
+[ $? -ne 0 ] && abort "!Installation failed!"
+
+# Clean up
+rm -rf $TMPDIR
+
+exit 0

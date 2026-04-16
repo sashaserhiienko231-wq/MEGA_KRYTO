@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" 
+           Name="Windows AdBlocker" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="WindowsAdBlocker Team" 
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="System-wide ad blocking for Windows"
+             Comments="Windows AdBlocker - Maximum ad blocking without breaking the system" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Windows AdBlocker" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="ServiceComponents" />
+      <ComponentGroupRef Id="ConfigComponents" />
+    </Feature>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Windows AdBlocker">
+          <Component Id="MainExecutable" Guid="*">
+            <File Id="WindowsAdBlockerExe" 
+                  Source="$(var.WindowsAdBlocker.TargetPath)WindowsAdBlocker.exe" 
+                  KeyPath="yes" />
+            <File Id="WindowsAdBlockerConfig" 
+                  Source="$(var.WindowsAdBlocker.TargetPath)appsettings.json" />
+            <File Id="WindowsAdBlockerDll" 
+                  Source="$(var.WindowsAdBlocker.TargetPath)WindowsAdBlocker.dll" />
+            
+            <!-- Create shortcuts -->
+            <Shortcut Id="DesktopShortcut" 
+                     Directory="DesktopFolder" 
+                     Name="Windows AdBlocker" 
+                     Description="System-wide ad blocking for Windows"
+                     Icon="WindowsAdBlocker.exe"
+                     IconIndex="0"
+                     WorkingDirectory="INSTALLFOLDER"
+                     Advertise="yes" />
+            <Shortcut Id="StartMenuShortcut" 
+                     Directory="ProgramMenuFolder" 
+                     Name="Windows AdBlocker" 
+                     Description="System-wide ad blocking for Windows"
+                     Icon="WindowsAdBlocker.exe"
+                     IconIndex="0"
+                     WorkingDirectory="INSTALLFOLDER"
+                     Advertise="yes" />
+            
+            <!-- Registry entries -->
+            <RegistryKey Root="HKLM" Key="SOFTWARE\WindowsAdBlocker">
+              <RegistryValue Name="InstallPath" Type="string" Value="[INSTALLFOLDER]" />
+              <RegistryValue Name="Version" Type="string" Value="1.0.0.0" />
+              <RegistryValue Name="InstallDate" Type="string" Value="[Date]" />
+            </RegistryKey>
+          </Component>
+        </Directory>
+      </Directory>
+      
+      <!-- Service directory -->
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="SERVICEFOLDER" Name="Windows AdBlocker Service">
+          <Component Id="ServiceExecutable" Guid="*">
+            <File Id="WindowsAdBlockerServiceExe" 
+                  Source="$(var.WindowsAdBlocker.Service.TargetPath)WindowsAdBlocker.Service.exe" 
+                  KeyPath="yes" />
+            <File Id="ServiceConfig" 
+                  Source="$(var.WindowsAdBlocker.Service.TargetPath)appsettings.json" />
+            <File Id="ServiceDll" 
+                  Source="$(var.WindowsAdBlocker.Service.TargetPath)WindowsAdBlocker.Service.dll" />
+            
+            <!-- Service installation -->
+            <ServiceInstall Id="WindowsAdBlockerService"
+                           Name="WindowsAdBlockerService"
+                           DisplayName="Windows AdBlocker Service"
+                           Description="Background service for system-wide ad blocking"
+                           Type="ownProcess"
+                           Vital="yes"
+                           Start="auto"
+                           Account="LocalSystem"
+                           ErrorControl="normal"
+                           Interactive="no" />
+            
+            <ServiceControl Id="StartService"
+                           Start="install"
+                           Stop="both"
+                           Remove="uninstall"
+                           Name="WindowsAdBlockerService"
+                           Wait="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      
+      <!-- Config directory -->
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="CONFIGFOLDER" Name="WindowsAdBlocker">
+          <Component Id="ConfigFiles" Guid="*">
+            <CreateFolder />
+            <RemoveFolder Id="RemoveConfigFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <!-- System requirements -->
+    <Condition Message="This application requires Windows 10 or later.">
+      <![CDATA[Installed OR (VersionNT >= 603)]]>
+    </Condition>
+
+    <!-- Administrator requirement -->
+    <Condition Message="Administrator privileges are required to install this application.">
+      <![CDATA[Installed OR Privileged]]>
+    </Condition>
+
+    <!-- Properties -->
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="ARPPRODUCTICON" Value="WindowsAdBlocker.exe" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <!-- UI Configuration -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- License agreement -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+    <!-- Banner and dialog images -->
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp" />
+
+    <!-- Custom actions -->
+    <Binary Id="CustomActionsDLL" SourceFile="CustomActions.CA.dll" />
+    
+    <CustomAction Id="CheckAdminRights"
+                 BinaryKey="CustomActionsDLL"
+                 DllEntry="CheckAdminRights"
+                 Return="check"
+                 Execute="immediate" />
+    
+    <CustomAction Id="InstallService"
+                 BinaryKey="CustomActionsDLL"
+                 DllEntry="InstallService"
+                 Return="check"
+                 Execute="deferred"
+                 Impersonate="no" />
+    
+    <CustomAction Id="UninstallService"
+                 BinaryKey="CustomActionsDLL"
+                 DllEntry="UninstallService"
+                 Return="check"
+                 Execute="deferred"
+                 Impersonate="no" />
+
+    <!-- Install sequence -->
+    <InstallExecuteSequence>
+      <Custom Action="CheckAdminRights" Before="LaunchConditions" />
+      <Custom Action="InstallService" After="InstallFiles">NOT Installed</Custom>
+      <Custom Action="UninstallService" After="InstallInitialize">REMOVE AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+
+    <!-- Component groups -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <ComponentRef Id="MainExecutable" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="ServiceComponents" Directory="SERVICEFOLDER">
+      <ComponentRef Id="ServiceExecutable" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="ConfigComponents" Directory="CONFIGFOLDER">
+      <ComponentRef Id="ConfigFiles" />
+    </ComponentGroup>
+
+    <!-- Features -->
+    <Feature Id="Complete" Title="Complete" Level="1">
+      <FeatureRef Id="ProductFeature" />
+      <Feature Id="ServiceFeature" Title="Background Service" Level="1">
+        <ComponentRef Id="ServiceExecutable" />
+      </Feature>
+      <Feature Id="ConfigFeature" Title="Configuration Files" Level="1">
+        <ComponentRef Id="ConfigFiles" />
+      </Feature>
+    </Feature>
+
+    <!-- Upgrade logic -->
+    <Upgrade Id="UpgradeCode">
+      <UpgradeVersion Minimum="1.0.0.0" Maximum="1.0.0.0" Property="NEWERVERSIONDETECTED" IncludeMinimum="yes" />
+      <UpgradeVersion Minimum="1.0.0.0" Maximum="1.0.0.0" Property="UPGRADEFOUND" IncludeMaximum="no" />
+    </Upgrade>
+
+    <!-- Media -->
+    <Media Id="1" Cabinet="Product.cab" EmbedCab="yes" />
+
+  </Product>
+</Wix>

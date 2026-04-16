@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Blocklist Settings -->
+    <PreferenceCategory android:title="@string/settings_blocklists">
+        
+        <SwitchPreferenceCompat
+            android:key="oisd_enabled"
+            android:title="@string/blocklist_oisd"
+            android:summary="Comprehensive ad and tracker blocking"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="stevenblack_enabled"
+            android:title="@string/blocklist_stevenblack"
+            android:summary="Unified hosts file with multiple sources"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="adaway_enabled"
+            android:title="@string/blocklist_adaway"
+            android:summary="Community-maintained hosts file"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="custom_enabled"
+            android:title="@string/blocklist_custom"
+            android:summary="Use custom blocklist URL"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="update_frequency"
+            android:title="@string/settings_update_frequency"
+            android:summary="Weekly" />
+
+        <Preference
+            android:key="update_now"
+            android:title="@string/update_now"
+            android:summary="Update all blocklists immediately" />
+
+    </PreferenceCategory>
+
+    <!-- Network Settings -->
+    <PreferenceCategory android:title="@string/network_title">
+        
+        <SwitchPreferenceCompat
+            android:key="dns_override_enabled"
+            android:title="@string/dns_override"
+            android:summary="Override system DNS settings"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="dns_server"
+            android:title="DNS Server"
+            android:summary="System DNS"
+            android:dependency="dns_override_enabled" />
+
+    </PreferenceCategory>
+
+    <!-- Firewall Settings -->
+    <PreferenceCategory android:title="@string/firewall_title">
+        
+        <SwitchPreferenceCompat
+            android:key="firewall_enabled"
+            android:title="Enable App Firewall"
+            android:summary="Block internet access for specific apps"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="app_firewall"
+            android:title="App Firewall Rules"
+            android:summary="Configure which apps can access internet"
+            android:dependency="firewall_enabled" />
+
+    </PreferenceCategory>
+
+    <!-- YouTube Settings -->
+    <PreferenceCategory android:title="@string/youtube_title">
+        
+        <SwitchPreferenceCompat
+            android:key="youtube_ads_enabled"
+            android:title="@string/youtube_ads"
+            android:summary="Block YouTube advertisements"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="youtube_suggestions_enabled"
+            android:title="@string/youtube_suggestions"
+            android:summary="Block YouTube video suggestions"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="youtube_comments_enabled"
+            android:title="@string/youtube_comments"
+            android:summary="Block YouTube comments section"
+            android:defaultValue="false" />
+
+    </PreferenceCategory>
+
+    <!-- Advanced Settings -->
+    <PreferenceCategory android:title="Advanced">
+        
+        <SwitchPreferenceCompat
+            android:key="auto_update_enabled"
+            android:title="Auto Update"
+            android:summary="Automatically update blocklists"
+            android:defaultValue="true" />
+
+        <Preference
+            android:key="export_settings"
+            android:title="@string/action_export"
+            android:summary="Export settings to file" />
+
+        <Preference
+            android:key="import_settings"
+            android:title="@string/action_import"
+            android:summary="Import settings from file" />
+
+        <Preference
+            android:key="reset_stats"
+            android:title="Reset Statistics"
+            android:summary="Clear all blocking statistics" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

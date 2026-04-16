@@ -1,0 +1,175 @@
+<resources>
+    <string name="app_name">System AdBlocker</string>
+    <string name="app_version">v1.0.0</string>
+    
+    <!-- Main Activity -->
+    <string name="main_title">System AdBlocker</string>
+    <string name="toggle_enabled">Ad Blocking Enabled</string>
+    <string name="toggle_disabled">Ad Blocking Disabled</string>
+    <string name="enable_blocking">Enable Ad Blocking</string>
+    <string name="disable_blocking">Disable Ad Blocking</string>
+    
+    <!-- Status -->
+    <string name="status_checking">Checking status...</string>
+    <string name="status_root_required">Root access required</string>
+    <string name="status_root_granted">Root access granted</string>
+    <string name="status_root_denied">Root access denied</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_updating">Updating...</string>
+    
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_ads_blocked">Ads Blocked</string>
+    <string name="stats_domains_blocked">Domains Blocked</string>
+    <string name="stats_requests_blocked">Requests Blocked</string>
+    <string name="stats_last_update">Last Update</string>
+    <string name="stats_never">Never</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_blocklists">Blocklists</string>
+    <string name="settings_update_frequency">Update Frequency</string>
+    <string name="settings_daily">Daily</string>
+    <string name="settings_weekly">Weekly</string>
+    <string name="settings_monthly">Monthly</string>
+    <string name="settings_manual">Manual Only</string>
+    
+    <!-- Lists -->
+    <string name="whitelist_title">Whitelist</string>
+    <string name="blacklist_title">Blacklist</string>
+    <string name="add_domain">Add Domain</string>
+    <string name="remove_domain">Remove Domain</string>
+    <string name="domain_hint">example.com</string>
+    <string name="invalid_domain">Invalid domain format</string>
+    <string name="domain_exists">Domain already exists</string>
+    
+    <!-- Blocklists -->
+    <string name="blocklist_oisd">OISD Full Blocklist</string>
+    <string name="blocklist_stevenblack">StevenBlack Hosts</string>
+    <string name="blocklist_adaway">AdAway Community</string>
+    <string name="blocklist_custom">Custom Blocklist</string>
+    <string name="update_now">Update Now</string>
+    <string name="updating_blocklists">Updating blocklists...</string>
+    
+    <!-- Network -->
+    <string name="network_title">Network Settings</string>
+    <string name="dns_override">Override DNS</string>
+    <string name="dns_adguard">AdGuard DNS</string>
+    <string name="dns_cloudflare">Cloudflare Family</string>
+    <string name="dns_custom">Custom DNS</string>
+    <string name="dns_custom_hint">1.1.1.1</string>
+    
+    <!-- Firewall -->
+    <string name="firewall_title">App Firewall</string>
+    <string name="block_internet">Block Internet</string>
+    <string name="allow_wifi">Allow WiFi Only</string>
+    <string name="block_mobile">Block Mobile Data</string>
+    
+    <!-- YouTube -->
+    <string name="youtube_title">YouTube Blocking</string>
+    <string name="youtube_ads">Block YouTube Ads</string>
+    <string name="youtube_suggestions">Block Suggestions</string>
+    <string name="youtube_comments">Block Comments</string>
+    
+    <!-- Notifications -->
+    <string name="notification_channel_name">AdBlocker Service</string>
+    <string name="notification_channel_description">AdBlocker background service notifications</string>
+    <string name="notification_title">AdBlocker Active</string>
+    <string name="notification_text">Blocking ads system-wide</string>
+    
+    <!-- Errors -->
+    <string name="error_root_required">This app requires root access to function</string>
+    <string name="error_network_failed">Network request failed</string>
+    <string name="error_update_failed">Blocklist update failed</string>
+    <string name="error_file_write">Failed to write system file</string>
+    <string name="error_backup_failed">Failed to create backup</string>
+    <string name="error_restore_failed">Failed to restore backup</string>
+    
+    <!-- Success -->
+    <string name="success_enabled">Ad blocking enabled successfully</string>
+    <string name="success_disabled">Ad blocking disabled successfully</string>
+    <string name="success_updated">Blocklists updated successfully</string>
+    <string name="success_backup_created">Backup created successfully</string>
+    <string name="success_restored">Backup restored successfully</string>
+    
+    <!-- Actions -->
+    <string name="action_settings">Settings</string>
+    <string name="action_whitelist">Whitelist</string>
+    <string name="action_blacklist">Blacklist</string>
+    <string name="action_update">Update</string>
+    <string name="action_backup">Backup</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_export">Export</string>
+    <string name="action_import">Import</string>
+    
+    <!-- Dialogs -->
+    <string name="dialog_enable_title">Enable Ad Blocking</string>
+    <string name="dialog_enable_message">This will modify system files to block ads. Root access is required.</string>
+    <string name="dialog_disable_title">Disable Ad Blocking</string>
+    <string name="dialog_disable_message">This will restore original system settings and stop blocking ads.</string>
+    <string name="dialog_confirm">Confirm</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_ok">OK</string>
+    
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_description">System-wide ad blocker for rooted Android devices</string>
+    <string name="about_version">Version: %s</string>
+    <string name="about_developer">Developer: SystemAdBlocker Team</string>
+    <string name="about_license">License: MIT</string>
+    
+    <!-- AI Module -->
+    <string name="ai_title">AI Ad Detection</string>
+    <string name="ai_enabled">AI Detection Active</string>
+    <string name="ai_disabled">AI Detection Inactive</string>
+    <string name="ai_error">AI Module Error</string>
+    <string name="accessibility_service_label">AI Ad Detection Service</string>
+    <string name="accessibility_service_description">AI-powered visual ad detection service</string>
+    
+    <!-- VPN Module -->
+    <string name="vpn_title">VPN Module</string>
+    <string name="vpn_enabled">VPN Active</string>
+    <string name="vpn_disabled">VPN Inactive</string>
+    <string name="vpn_error">VPN Module Error</string>
+    <string name="vpn_connecting">Connecting to VPN...</string>
+    <string name="vpn_connected">VPN Connected</string>
+    <string name="vpn_disconnected">VPN Disconnected</string>
+    
+    <!-- LSPosed Module -->
+    <string name="lsposed_title">LSPosed Module</string>
+    <string name="lsposed_enabled">LSPosed Active</string>
+    <string name="lsposed_disabled">LSPosed Inactive</string>
+    <string name="lsposed_error">LSPosed Module Error</string>
+    <string name="lsposed_not_installed">LSPosed not installed</string>
+    
+    <!-- Root Module -->
+    <string name="root_title">Root Module</string>
+    <string name="root_enabled">Root Active</string>
+    <string name="root_disabled">Root Inactive</string>
+    <string name="root_error">Root Module Error</string>
+    <string name="root_not_available">Root not available</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_safe_mode">Safe Mode</string>
+    <string name="settings_debug_mode">Debug Mode</string>
+    <string name="settings_export_settings">Export Settings</string>
+    <string name="settings_import_settings">Import Settings</string>
+    
+    <!-- Safe Mode -->
+    <string name="safe_mode_enabled">Safe Mode Enabled</string>
+    <string name="safe_mode_description">Safe mode is active due to errors. Some features may be disabled.</string>
+    <string name="safe_mode_disable">Disable Safe Mode</string>
+    
+    <!-- Module Status -->
+    <string name="module_status_checking">Checking modules...</string>
+    <string name="module_status_ready">All modules ready</string>
+    <string name="module_status_error">Module errors detected</string>
+    
+    <!-- Error Messages -->
+    <string name="error_module_initialization">Module initialization failed</string>
+    <string name="error_permission_denied">Permission denied</string>
+    <string name="error_service_not_available">Service not available</string>
+    <string name="error_too_many_errors">Too many errors detected. Safe mode enabled.</string>
+</resources>

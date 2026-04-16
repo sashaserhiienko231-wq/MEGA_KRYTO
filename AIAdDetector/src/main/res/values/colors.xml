@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary">#1976D2</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="accent">#FF4081</color>
+    
+    <!-- Overlay Colors -->
+    <color name="overlay_block">#80000000</color>
+    <color name="overlay_blur">#AAFFFFFF</color>
+    <color name="notification_color">#1976D2</color>
+    
+    <!-- Button Colors -->
+    <color name="button_skip">#4CAF50</color>
+    <color name="button_mute">#FF9800</color>
+    <color name="button_block">#F44336</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    
+    <!-- Background Colors -->
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    
+    <!-- Status Colors -->
+    <color name="status_success">#4CAF50</color>
+    <color name="status_warning">#FF9800</color>
+    <color name="status_error">#F44336</color>
+    <color name="status_info">#2196F3</color>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI AdDetector</string>
+    
+    <!-- Services -->
+    <string name="screen_capture_service">Screen Capture Service</string>
+    <string name="ai_detection_service">AI Detection Service</string>
+    <string name="ai_detection_active">AI Detection Active</string>
+    
+    <!-- Accessibility -->
+    <string name="accessibility_service_label">AI Ad Detection Service</string>
+    
+    <!-- Notifications -->
+    <string name="notification_channel_name">AI Detection</string>
+    <string name="notification_channel_description">AI-powered ad detection notifications</string>
+    
+    <!-- UI Elements -->
+    <string name="ad_blocked">Ad Blocked</string>
+    <string name="overlay_block">Overlay Block</string>
+    <string name="skip">Skip</string>
+    <string name="mute">Mute</string>
+    <string name="block">Block</string>
+    <string name="shop_now">Shop Now</string>
+    <string name="install_now">Install Now</string>
+    <string name="download">Download</string>
+    <string name="get_started">Get Started</string>
+    <string name="learn_more">Learn More</string>
+    
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="enable_ai_detection">Enable AI Detection</string>
+    <string name="sensitivity">Sensitivity</string>
+    <string name="performance_monitoring">Performance Monitoring</string>
+    
+    <!-- Permissions -->
+    <string name="permission_overlay_required">Overlay permission required for ad blocking</string>
+    <string name="permission_accessibility_required">Accessibility permission required for UI analysis</string>
+    <string name="permission_screen_capture_required">Screen capture permission required</string>
+    
+    <!-- Errors -->
+    <string name="error_model_load_failed">Failed to load AI model</string>
+    <string name="error_screen_capture_failed">Screen capture failed</string>
+    <string name="error_permission_denied">Permission denied</string>
+    
+    <!-- Statistics -->
+    <string name="total_ads_blocked">Total Ads Blocked: %d</string>
+    <string name="detection_accuracy">Detection Accuracy: %.1f%%</string>
+    <string name="average_inference_time">Avg Inference Time: %.1fms</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/vpn_fragment"
+        android:icon="@drawable/ic_vpn"
+        android:title="VPN"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/ai_fragment"
+        android:icon="@drawable/ic_ai"
+        android:title="AI"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/lsposed_fragment"
+        android:icon="@drawable/ic_lsposed"
+        android:title="LSPosed"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/root_fragment"
+        android:icon="@drawable/ic_root"
+        android:title="Root"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/settings_fragment"
+        android:icon="@drawable/ic_settings"
+        android:title="Settings"
+        app:showAsAction="ifRoom" />
+
+</menu>

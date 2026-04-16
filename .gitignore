@@ -1,0 +1,163 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jar
+*.aar
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/gradlew
+!gradle/gradlew.bat
+!gradle/gradlew.ps1
+!gradle/gradlew.bat
+
+# Android Studio
+*.iml
+.idea/
+.caches/
+.DS_Store
+.externalNativeBuild
+.cxx/
+local.properties
+*.hprof
+
+# Keystore files
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+
+# Google Services (e.g. Ads)
+google-services.json
+
+# Frequent tools
+*.log
+*.tws
+
+# OS generated files
+.DS_Store
+.DS_Store?
+.DS_Store.*
+ehthumbs.db
+Thumbs.db
+
+# Module specific
+/app/build/
+/ai/build/
+/lsposed/build/
+/windows/build/
+/AIAdDetector/build/
+/LSPosedAdBlocker/build/
+/WindowsAdBlocker/build/
+/WindowsAdBlocker.CLI/build/
+/WindowsAdBlocker.Installer/build/
+/WindowsAdBlocker.Service/build/
+
+# Windows specific
+*.exe
+*.msi
+*.msmst
+*.msp
+*.msi
+*.log
+*.suo
+*.user
+*.suo
+*.useros
+*.suo
+
+# AI/ML models
+*.tflite
+*.lite
+*.pb
+*.h5
+*.onnx
+*.ort
+*.trt
+*.pb
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.db-shm-wal
+*.db-journal
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.sublime-project
+*.sublime-workspace
+
+# OS specific
+Thumbs.db
+ehthumbs.db
+.DS_Store
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/gradlew
+!gradle/gradlew.bat
+!gradle/gradlew.ps1
+!gradle/gradlew.bat
+
+# Android Studio
+*.iml
+.idea/
+.caches/
+.DS_Store
+.externalNativeBuild
+.cxx/
+local.properties
+*.hprof
+
+# Keystore files
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+
+# Google Services (e.g. Ads)
+google-services.json
+
+# Frequent tools
+*.log
+*.tws
+
+# OS generated files
+.DS_Store
+.DS_Store?
+.DS_Store.*
+ehthumbs.db
+Thumbs.db

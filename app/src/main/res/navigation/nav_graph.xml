@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/vpn_fragment">
+
+    <fragment
+        android:id="@+id/vpn_fragment"
+        android:name="com.systemadblocker.ui.fragments.VPNFragment"
+        android:label="VPN Module"
+        tools:layout="@layout/fragment_vpn" />
+
+    <fragment
+        android:id="@+id/ai_fragment"
+        android:name="com.systemadblocker.ui.fragments.AIFragment"
+        android:label="AI Module"
+        tools:layout="@layout/fragment_ai" />
+
+    <fragment
+        android:id="@+id/lsposed_fragment"
+        android:name="com.systemadblocker.ui.fragments.LSPosedFragment"
+        android:label="LSPosed Module"
+        tools:layout="@layout/fragment_lsposed" />
+
+    <fragment
+        android:id="@+id/root_fragment"
+        android:name="com.systemadblocker.ui.fragments.RootFragment"
+        android:label="Root Module"
+        tools:layout="@layout/fragment_root" />
+
+    <fragment
+        android:id="@+id/settings_fragment"
+        android:name="com.systemadblocker.ui.fragments.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+
+</navigation>
